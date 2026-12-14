@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+.glass-panel {
+  @apply bg-white/75 dark:bg-slate-900/65 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 shadow-lg shadow-indigo-950/5 dark:shadow-black/30;
+}
+
+.glass-card {
+  @apply bg-white/80 dark:bg-slate-900/70 backdrop-blur-lg border border-slate-200/80 dark:border-white/10 shadow-md shadow-indigo-950/5 dark:shadow-black/25 transition-all duration-300;
+}
+
+.glass-card-hover {
+  @apply hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10 dark:hover:shadow-indigo-500/20 hover:border-indigo-400/50 dark:hover:border-teal-400/40;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-500 dark:from-indigo-400 dark:via-violet-400 dark:to-teal-300 bg-clip-text text-transparent;
+}
+
+.gradient-btn {
+  @apply bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-500 hover:from-indigo-500 hover:via-violet-500 hover:to-teal-400 text-white shadow-lg shadow-indigo-500/25 transition-all duration-200 active:scale-[0.98];
+}
+
+.ambient-mesh {
+  background-image:
+    radial-gradient(at 15% 15%, rgba(99, 102, 241, 0.16) 0px, transparent 50%),
+    radial-gradient(at 85% 20%, rgba(20, 184, 166, 0.14) 0px, transparent 50%),
+    radial-gradient(at 50% 85%, rgba(139, 92, 246, 0.12) 0px, transparent 55%);
+}
+
+.dark .ambient-mesh {
+  background-image:
+    radial-gradient(at 15% 15%, rgba(99, 102, 241, 0.22) 0px, transparent 50%),
+    radial-gradient(at 85% 20%, rgba(20, 184, 166, 0.18) 0px, transparent 50%),
+    radial-gradient(at 50% 85%, rgba(139, 92, 246, 0.16) 0px, transparent 55%);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
